@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshita Jain | AI Engineer</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- APPLE AESTHETIC VARIABLES --- */
+        :root {
+            --bg-color: #000000;
+            --text-primary: #f5f5f7;
+            --text-secondary: #86868b;
+            --accent-blue: #2997ff;
+            --glass-bg: rgba(28, 28, 30, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%; padding: 20px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; }
+        .nav-links a { color: var(--text-secondary); margin-left: 30px; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* Styling for the Resume Button */
+        .resume-btn {
+            background-color: #561a8a80; /* Uses your defined blue color */
+            color: white !important; /* Forces text to be white */
+            padding: 8px 18px;       /* Top/Bottom and Left/Right padding */
+            border-radius: 20px;     /* Rounded pill shape */
+            font-weight: 500;
+            margin-left: 25px;       /* Extra space to separate it from "Contact" */
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        /* Hover Effect */
+        .resume-btn:hover {
+            transform: scale(1.05);       /* Slight pop effect */
+            background-color: #4c008f;    /* Slightly darker blue on hover */
+            box-shadow: 0 4px 12px rgba(162, 41, 255, 0.4); /* Glowing shadow */
+        }
+
+        /* Mobile Adjustment (Optional: hides it or stacks it on very small screens) */
+        @media (max-width: 768px) {
+            .resume-btn {
+                margin-left: 10px;
+                padding: 6px 12px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding: 0 5%;
+        }
+
+        /* --- SECTIONS COMMON --- */
+        section { padding: 100px 10%; }
+        .section-title { font-size: 2.5rem; margin-bottom: 60px; font-weight: 600; text-align: center; }
+
+        /* --- BANNER --- */
+        .banner-container {
+            width: 100%;
+            margin-bottom: 2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* --- SLIDER CSS --- */
+        .slider-viewport {
+            width: 100%;
+            overflow: hidden; 
+            padding: 60px 0; /* Vertical space for the zoom effect */
+            position: relative;
+        }
+
+        .slider-track {
+            display: flex;
+            align-items: center; /* Ensures images are vertically centered */
+            gap: 40px; /* Space between images */
+            width: max-content;
+            transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); /* Apple-like Smooth ease */
+        }
+
+        .slider-image {
+            width: 550px;  /* Fixed width is crucial for the math */
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            
+            /* Inactive State */
+            opacity: 0.3;
+            transform: scale(0.85);
+            filter: blur(1px) grayscale(40%);
+            transition: all 0.7s ease;
+            cursor: pointer;
+        }
+
+        .slider-image.active {
+            opacity: 1;
+            transform: scale(1.15); /* Pop out effect */
+            filter: blur(0px) grayscale(0%);
+            z-index: 10;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .slider-image {
+                width: 80vw;
+            }
+        }
+
+        /* --- BENTO GRID --- */
+        .bento-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+            max-width: 1200px; margin: 0 auto;
+        }
+
+        .bento-card {
+            background: var(--glass-bg); border: 1px solid var(--glass-border);
+            border-radius: var(--card-radius); padding: 30px;
+            transition: transform 0.3s ease, background 0.3s;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+
+        .bento-card:hover {
+            transform: scale(1.02); background: rgba(40, 40, 45, 0.8);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .span-2 { grid-column: span 2; }
+        .span-1 { grid-column: span 1; }
+
+        .card-header h3 { font-size: 1.4rem; margin-bottom: 10px; }
+        .card-header p { font-size: 1rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .tech-stack { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .tech-badge {
+            font-size: 0.75rem; padding: 6px 12px; border-radius: 12px;
+            background: rgba(255,255,255,0.1); color: var(--text-primary);
+        }
+
+        /* --- EXPERIENCE TIMELINE --- */
+        .timeline {
+            max-width: 800px; margin: 0 auto;
+            border-left: 2px solid var(--glass-border); padding-left: 40px;
+        }
+
+        .timeline-item { margin-bottom: 50px; position: relative; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -49px; top: 0;
+            width: 16px; height: 16px; background: var(--accent-blue);
+            border-radius: 50%; border: 4px solid var(--bg-color);
+        }
+
+        .role { font-size: 1.2rem; font-weight: 600; color: var(--text-primary); }
+        .company { color: var(--accent-blue); margin-bottom: 8px; display: block;}
+        .date { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 15px; display: block; }
+
+        /* --- AWARDS --- */
+        .awards-list { display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto; }
+        .award-item {
+            display: flex; align-items: center; gap: 20px; padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .award-icon { font-size: 1.5rem; color: #35006a; }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center; padding: 50px; border-top: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+        }
+        .social-links {
+            margin-top: 20px; display: flex; justify-content: center; gap: 20px; font-size: 1.5rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .span-2 { grid-column: span 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Harshita Jain</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <a href="https://drive.google.com/file/d/1wWI_0mlIa0jgVhGgIKaNFg0J971K1TFX/view?usp=sharing" target="_blank" class="resume-btn">View Resume</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div style="width: 100%; max-width: 1440px; height: 900px; overflow: hidden; position: relative;">
+            <div style="width: 100%; height: 1000px; position: absolute; top: 0; left: 0;">
+                <div data-us-project="fiY9ZaaIpB4dV5fA5sPy" style="width: 100%; height: 100%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2 class="section-title">Overview</h2>
+        <div class="bento-grid">
+            <div class="bento-card span-2">
+                <div class="card-header">
+                    <h3>BSc (Hons) Data Science & AI</h3>
+                    <p>Christ University, Delhi NCR .<br>Expected Graduation: May 2027.</p>
+                    <br>
+                    <p>Core studies include Statistical Inference and DSA, bridging the gap to practical Software Engineering and advanced AI/ML systems.</p>
+                </div>
+            </div>
+
+            <div class="bento-card span-1">
+                <div class="card-header">
+                    <h3>Core Stack</h3>
+                </div>
+                <div class="tech-stack">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">R Programming</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">HTML</span>
+                    <span class="tech-badge">CSS</span>
+                    <span class="tech-badge">Excel</span>
+                    <span class="tech-badge">Java</span>
+                    <span class="tech-badge">TensorFlow</span>
+                    <span class="tech-badge">OpenCV</span>
+                    <span class="tech-badge">PyTorch</span>
+                    <span class="tech-badge">MongoDB</span>
+                    <span class="tech-badge">Linux (CLI Basics)</span>
+                </div>
+            </div>
+        </div>
+
+        <br><br>
+        <div style="width: 100%; max-width: 1440px; height: 600px; overflow: hidden; position: relative; margin: 0 auto;">
+            <div style="width: 100%; height: 700px; position: absolute; top: 0; left: 0;">
+                <div data-us-project="1vMhW4WPwO54HCUknQHj" style="width: 100%; height: 100%;"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="projects">
+        <div class="banner-container">
+            <img src="sih.png" alt="Smart India Hackathon 2024 Runners Up" class="banner-img">
+        </div>
+        <h2 class="section-title">Projects</h2>
+
+        <div class="slider-viewport">
+            <div class="slider-track" id="projectTrack">
+                <img src="1.png" class="slider-image active" alt="RSS Pipeline Project">
+
+                <img src="2.png" class="slider-image" alt="TOR De-anonymization Project">
+
+                <img src="3.png" class="slider-image" alt="Face Mask Detection Project">
+
+                <img src="4.png" class="slider-image" alt="Real Time Inference Project">
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="role">AI Engineer</span>
+                <span class="company">GrowthClub Marketing LLP</span>
+                <span class="date">Apr 2025 - Oct 2025 (Projected)</span>
+                <p>Focusing on AI integration and automation workflows.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="role">Full-Stack Web Development Intern</span>
+                <span class="company">Octanet Pvt. Ltd.</span>
+                <span class="date">Jun 2024 - Aug 2024</span>
+                <p>Remote internship focusing on web technologies.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <h2 class="section-title">Honors & Awards</h2>
+        <div class="awards-list">
+            <div class="award-item">
+                <i class="fa-solid fa-trophy award-icon"></i>
+                <div>
+                    <h3>Grand Finalist - Smart India Hackathon 2024 </h3>
+                    <p>National level technical competition.</p>
+                </div>
+            </div>
+            <div class="award-item">
+                <i class="fa-solid fa-medal award-icon"></i>
+                <div>
+                    <h3>2nd Place - EULIM Science Exhibition</h3>
+                    <p>Research Poster Category, Christ University.</p>
+                </div>
+            </div>
+            <div class="award-item">
+                <i class="fa-solid fa-code award-icon"></i>
+                <div>
+                    <h3>2nd Place - TechGenX 5.0</h3>
+                    <p>Code Catalyst competition.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="award-proojects">
+        <div class="banner-container">
+            <img src="Harshita Jain.png" alt="Selected Awarded Projects" class="banner-img">
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Harshita Jain</h2>
+        <p>work.harshitajain@gmail.com</p>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/harshitajain08/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/harshitajain08"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <br>
+        <p style="font-size: 0.8rem; opacity: 0.5;">Designed by Harshita</p>
+    </footer>
+
+    <script type="text/javascript">
+    !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.35/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+    </script>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Bento Cards Fade In
+        const cards = document.querySelectorAll('.bento-card');
+        cards.forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50, opacity: 0, duration: 0.8, ease: "power2.out"
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('projectTrack');
+            const images = Array.from(document.querySelectorAll('.slider-image'));
+            const viewport = document.querySelector('.slider-viewport');
+            let currentIndex = 0;
+
+            function centerImage(index) {
+                if (images.length === 0) return;
+
+                const imgWidth = images[0].getBoundingClientRect().width;
+                const trackStyles = window.getComputedStyle(track);
+                const gap = parseFloat(trackStyles.gap) || 0;
+                const viewportWidth = viewport.offsetWidth;
+
+                // Calculate the position to center the selected image
+                const centerPosition = (viewportWidth / 2) - ((imgWidth / 2) + (index * (imgWidth + gap)));
+
+                track.style.transform = `translateX(${centerPosition}px)`;
+
+                // Update classes
+                images.forEach((img, i) => {
+                    if (i === index) {
+                        img.classList.add('active');
+                    } else {
+                        img.classList.remove('active');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % images.length;
+                centerImage(currentIndex);
+            }
+
+            // 1. Center the first image immediately
+            // Timeout ensures styles are loaded before calculation
+            setTimeout(() => centerImage(0), 100);
+
+            // 2. Start the auto-slide loop (3.5 seconds)
+            setInterval(nextSlide, 3500);
+
+            // 3. Re-center on window resize
+            window.addEventListener('resize', () => centerImage(currentIndex));
+            
+            // 4. Recalculate once images are fully loaded
+            window.addEventListener('load', () => centerImage(currentIndex));
+        });
+    </script>
+</body>
+</html>
